@@ -4,7 +4,7 @@
 <meta charset="UTF-8" data-page-node-id="1uwfqo8NZ6QnlTZvp5WnT7">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" data-page-node-id="kivKfRFWOJKJIJ9IBBwFAA">
 <title>个人工作台</title>
-<meta name="theme-color" content="#123f3c">
+<meta name="theme-color" content="#f2f2f7">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -245,12 +245,9 @@ body[data-mtheme="dark"] .m-check{border-color:#3b475c}
 /* 电脑端仪表盘：四宫格 2×2 +「今日习惯」卡紧凑排布 */
 @media (min-width:761px){
   #dash-cards{grid-template-columns:1fr 1fr}
-  #m-habits-card .m-card-list{gap:7px}
-  #m-habits-card .m-row{min-height:44px;padding:6px 10px;gap:10px;border-radius:12px;cursor:pointer}
-  #m-habits-card .m-row:hover{border-color:var(--accent);box-shadow:var(--shadow-hover)}
-  #m-habits-card .m-row-txt{font-size:.95em}
-  #m-habits-card .m-check{width:22px;height:22px;font-size:12px}
-  #m-habits-card .m-empty{padding:12px 6px}
+  #dash-habits-card .dh-row{min-height:44px;padding:7px 2px}
+  #dash-habits-card .dh-name{font-size:.95em}
+  #dash-habits-card .dh-check{width:22px;height:22px;font-size:12px}
 }
 
 @media (max-width:760px){
@@ -475,7 +472,7 @@ select.case-stage{width:auto;font:inherit;font-size:.76em;padding:2px 4px;margin
   /* 旧变量兼容 */
   --radius:var(--r-md); --shadow:var(--shadow-sm); --shadow-hover:var(--shadow-md); --grad:var(--brand-700);
 }
-body[data-theme="dark"]{
+body[data-theme="dark"],body[data-mtheme="dark"]{
   --bg:#121615; --card:#191e1c; --border:#2b322f; --text:#e9ece7; --muted:#9aa19b;
   --primary:#a9cfc4; --accent:#7fb5a6; --accent-soft:#1f2a26;
   --n-0:#0e1211; --n-25:#191e1c; --n-50:#121615; --n-100:#1f2523; --n-200:#2b322f; --n-300:#3a423e;
@@ -585,7 +582,6 @@ body[data-theme="dark"] input,body[data-theme="dark"] textarea,body[data-theme="
 .dh-name{flex:1;min-width:0;font-size:14px;cursor:pointer;word-break:break-word}
 .dh-name.done{color:var(--muted);text-decoration:line-through}
 .dh-row .tier-chip{pointer-events:none}
-#m-habits-card{display:none !important}
 @media(max-width:760px){
   .dh-row{min-height:46px;padding:9px 0}
   .dh-check{width:26px;height:26px;font-size:13px}
@@ -613,6 +609,175 @@ body[data-theme="dark"] input,body[data-theme="dark"] textarea,body[data-theme="
   .btn-sm{min-height:40px;border-radius:var(--r-sm)}
   input,textarea,select{border-radius:var(--r-md);font-size:16px;padding:12px 13px}
   .m-themes,.m-sheet-sub{display:none}
+}
+</style>
+<!-- ===== iOS 简洁主题：系统字体 / 分组灰底 / 白色圆角卡片 / 蓝色强调 ===== -->
+<style id="ios-theme">
+:root{
+  --n-0:#ffffff; --n-25:#ffffff; --n-50:#f2f2f7; --n-100:#e5e5ea; --n-200:#d1d1d6; --n-300:#c7c7cc;
+  --n-500:#8e8e93; --n-700:#3a3a3c; --n-900:#000000;
+  --brand-900:#003e8a; --brand-700:#000000; --brand-500:#007aff; --brand-300:#64b5ff; --brand-100:#e5f1ff; --brand-50:#f2f8ff;
+  --bg:#f2f2f7; --card:#ffffff; --border:#e5e5ea; --text:#000000; --muted:#8e8e93;
+  --primary:#000000; --accent:#007aff; --accent-soft:rgba(0,122,255,.10);
+  --danger:#ff3b30; --danger-soft:rgba(255,59,48,.10);
+  --success:#34c759; --success-soft:rgba(52,199,89,.12);
+  --warning:#ff9500; --warning-soft:rgba(255,149,0,.12);
+  --radius:18px; --r-sm:10px; --r-md:14px; --r-lg:18px; --r-pill:999px;
+  --font-ui:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;
+  --font-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","PingFang SC","Segoe UI","Microsoft YaHei",sans-serif;
+  --shadow:0 1px 2px rgba(0,0,0,.035); --shadow-hover:0 6px 20px rgba(0,0,0,.07);
+  --grad:#007aff; --dur:180ms; --ease:cubic-bezier(.25,.1,.25,1);
+}
+body{
+  font-family:var(--font-ui);background:var(--bg);color:var(--text);
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  --bg:#f2f2f7; --card:#ffffff; --border:#e5e5ea; --text:#000000; --muted:#8e8e93;
+  --primary:#000000; --accent:#007aff; --accent-soft:rgba(0,122,255,.10);
+}
+body[data-theme="dark"]{
+  --bg:#000000; --card:#1c1c1e; --border:#38383a; --text:#ffffff; --muted:#8e8e93; --primary:#ffffff;
+  --accent:#0a84ff; --accent-soft:rgba(10,132,255,.16);
+  --n-0:#1c1c1e; --n-25:#1c1c1e; --n-50:#2c2c2e; --n-100:#3a3a3c; --n-200:#48484a; --n-300:#636366;
+  --n-500:#8e8e93; --n-700:#d1d1d6; --n-900:#ffffff;
+  --danger:#ff453a; --success:#30d158; --warning:#ff9f0a;
+  --shadow:0 1px 2px rgba(0,0,0,.5); --grad:#0a84ff;
+}
+h1,h2,h3,h4,.brand b{font-family:var(--font-ui);font-weight:700;letter-spacing:-.015em}
+.topbar h1{font-size:32px;line-height:1.16;letter-spacing:-.035em}
+.topbar .date{color:var(--muted);font-weight:500}
+
+/* 侧栏：iPad 分组列表 */
+.sidebar{
+  background:rgba(255,255,255,.84);border-right:1px solid var(--border);color:var(--text);border-radius:0;
+  -webkit-backdrop-filter:saturate(180%) blur(20px);backdrop-filter:saturate(180%) blur(20px);
+}
+body[data-theme="dark"] .sidebar,body[data-mtheme="dark"] .sidebar{background:rgba(28,28,30,.88)}
+@media(min-width:901px){
+  .sidebar{width:232px}
+  .main{margin-left:232px;padding:30px 36px 48px;max-width:1320px}
+}
+@media(min-width:761px) and (max-width:900px){
+  .sidebar{width:100%;height:auto;position:relative;border-right:0;border-bottom:1px solid var(--border)}
+  .main{margin-left:0;padding:24px;max-width:none}
+}
+.brand{border-bottom:1px solid var(--border);padding:18px 16px}
+.brand .logo{background:var(--accent-soft);color:var(--accent);border-radius:10px;box-shadow:none}
+.brand b{color:var(--text)}
+.brand small{color:var(--muted)}
+.side-date{background:var(--bg);border-radius:14px;color:var(--text)}
+.side-date .m,.side-date .w{color:var(--muted)}
+.side-date .d{color:var(--text);font-family:var(--font-ui);font-weight:700}
+.nav-group-title{color:var(--muted);letter-spacing:.04em;font-weight:600}
+.nav-item{color:var(--text);border-radius:10px;min-height:38px;display:flex;align-items:center;border-left:0}
+.nav-item:hover{background:var(--n-50);color:var(--text)}
+.nav-item.active{background:var(--accent-soft);color:var(--accent)}
+.side-ver{color:var(--muted);border-top-color:var(--border)}
+
+/* 卡片：iOS inset grouped */
+.view>.card,.view .grid-3>.card{
+  background:var(--card);border:none;border-radius:18px;box-shadow:var(--shadow);
+}
+.card{border:none;border-radius:18px;box-shadow:var(--shadow)}
+.card:hover{box-shadow:var(--shadow)}
+.card h3{font-size:17px;font-weight:650;letter-spacing:-.015em;color:var(--text)}
+.card[style*="border-left"]{border-left:0 !important}
+.identity-bar{
+  display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:48px;
+  background:rgba(118,118,128,.08);border:none;border-radius:14px;padding:11px 14px;margin:0 0 16px;
+}
+.identity-bar .id-edit{font-weight:500;white-space:nowrap}
+.identity-bar.empty{background:rgba(118,118,128,.07);border:none}
+.dash-banner{background:linear-gradient(135deg,rgba(0,122,255,.12),rgba(0,122,255,.04));box-shadow:none}
+.dash-banner .db-txt{font-size:18px;font-weight:700;letter-spacing:-.02em}
+
+/* 控件：系统蓝 + 轻触反馈 */
+.btn{border-radius:12px;background:var(--accent);font-weight:600;box-shadow:none}
+.btn:hover{opacity:.9;box-shadow:none}
+.btn:active{transform:scale(.975)}
+.btn-ghost{background:rgba(118,118,128,.10);border:none;color:var(--accent)}
+.btn-ghost:hover{background:rgba(118,118,128,.14);color:var(--accent)}
+.btn-danger{background:var(--danger)}
+.btn-success{background:var(--success)}
+input,textarea,select{background:var(--n-50);border:1px solid transparent;border-radius:11px;color:var(--text)}
+input:focus,textarea:focus,select:focus{background:var(--card);border-color:var(--accent);box-shadow:0 0 0 4px rgba(0,122,255,.12)}
+details>summary{padding:6px 0;font-weight:500}
+.identity-bar .id-txt{font-family:var(--font-ui);font-weight:600;color:var(--text)}
+.tag{background:var(--accent-soft);color:var(--accent)}
+.pbar{background:var(--n-100)}
+.pfill{background:var(--accent)}
+.stat .num{font-family:var(--font-ui);font-weight:700}
+.stat .lbl{font-weight:500}
+.dh-row{min-height:48px;border-bottom-color:var(--border)}
+.dh-check,.m-check{border-color:var(--n-300);box-shadow:none}
+.dh-check.on,.m-check.on,.m-check.big.on{background:var(--accent);border-color:var(--accent);box-shadow:none}
+.tier-chip{border:none;background:var(--n-50);color:var(--muted)}
+.tier-chip.daily{background:var(--accent-soft);color:var(--accent)}
+.tier-chip.weekly{background:var(--warning-soft);color:var(--warning)}
+.tier-chip.optional{background:var(--n-50);color:var(--muted)}
+.habit-min,.od-head{border-top-color:var(--border)}
+.mini-heat i,.goal-cell{border-radius:3px}
+.mini-heat i.on{background:var(--accent)}
+.mini-heat i.today{outline-color:var(--accent)}
+.heat-week b{color:var(--accent)}
+.bar{border-radius:4px 4px 2px 2px}
+
+/* 列表：一张组卡 + 44pt 行高 + 细分隔线 */
+.m-card-list{background:var(--card);border-radius:14px;overflow:hidden;gap:0}
+.m-row{background:transparent;border:none;border-radius:0;min-height:52px;padding:10px 12px}
+.m-row+.m-row{border-top:1px solid var(--border)}
+.m-row:hover{background:var(--n-50)}
+.m-habit{background:var(--card);border:none;border-radius:16px;box-shadow:none}
+.m-icon-btn{border-radius:10px}
+.od-row{padding:9px 0;border-bottom:1px solid var(--border)}
+.od-row:last-child{border-bottom:none}
+
+/* 日历与客户树 */
+.cal-day{background:var(--card);border:none;border-radius:10px;box-shadow:none}
+.cal-day:hover{background:var(--accent-soft)}
+.cal-day.has{background:var(--accent-soft);color:var(--accent)}
+.cal-day.today{background:var(--accent);border:none;color:#fff}
+select.case-stage{background:var(--n-50);border:none;color:var(--muted);padding:5px 10px}
+.case-card{border-left:0;box-shadow:var(--shadow)}
+.case-card.lv-over{box-shadow:inset 3px 0 0 var(--danger),var(--shadow)}
+.case-card.lv-today{box-shadow:inset 3px 0 0 var(--warning),var(--shadow)}
+.case-card.lv-soon{box-shadow:inset 3px 0 0 #ffcc00,var(--shadow)}
+.case-name{font-weight:700;letter-spacing:-.02em}
+.due-over{background:var(--danger-soft);color:var(--danger)}
+.due-today{background:var(--warning-soft);color:#b35b00}
+.due-soon{background:var(--warning-soft);color:#8a4b00}
+.due-ok{background:var(--success-soft);color:var(--success)}
+.mao-row{border-bottom-color:var(--border)}
+
+/* 手机：iOS 大标题 + 半透明 Tab 栏 */
+@media(max-width:760px){
+  .main{padding:14px 16px calc(122px + env(safe-area-inset-bottom))}
+  .m-hero{background:var(--card);color:var(--text);border-radius:18px;box-shadow:var(--shadow);margin-bottom:14px}
+  .m-hero::before{background:rgba(0,122,255,.06)}
+  .m-hero::after{background:rgba(0,122,255,.04)}
+  .m-hero-date{background:var(--n-50);color:var(--muted)}
+  .m-hero-sub{color:var(--muted);opacity:1}
+  .m-ring .bg{stroke:var(--n-100)}
+  .m-ring .fg{stroke:var(--accent)}
+  .m-ring-val{color:var(--text)}
+  .m-chip{background:var(--n-50);color:var(--muted)}
+  .m-chip b{color:var(--text)}
+  .m-qa button{background:var(--n-50);color:var(--text);border-radius:12px}
+  .m-qa button:active{background:var(--accent-soft);transform:scale(.97)}
+  .m-qa .ic{color:var(--accent)}
+  .m-tabbar{background:rgba(255,255,255,.92);-webkit-backdrop-filter:saturate(180%) blur(14px);backdrop-filter:saturate(180%) blur(14px);
+    border-top:1px solid var(--border);border-radius:0;box-shadow:none}
+  body[data-theme="dark"] .m-tabbar,body[data-mtheme="dark"] .m-tabbar{background:rgba(28,28,30,.92)}
+  .m-tab{border-radius:0;color:var(--muted);font-weight:500}
+  .m-tab.active{background:transparent;color:var(--accent);font-weight:600}
+  .m-fab{background:var(--accent);box-shadow:0 6px 18px rgba(0,122,255,.35)}
+  .m-sheet,.m-sheet-item{border-radius:16px}
+  .m-sheet{position:fixed}
+  .m-sheet2::before{
+    content:"";display:block;width:36px;height:5px;border-radius:99px;background:var(--n-300);
+    margin:-7px auto 12px;opacity:.8;
+  }
+  .card{border-radius:18px}
+  .btn,input,textarea,select{font-size:16px}
 }
 </style>
 </head>
@@ -2803,7 +2968,7 @@ const APP_ICON='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccq
 
 /* ---------- 轻提示 / 震动 ---------- */
 /* 版本标识：每次改动本文件时改这里——在线版会自动提示手机更新 */
-const BUILD_ID='v24-2026-11-02-ui';
+const BUILD_ID='v25-2026-11-24-ui';
 let toastEl=null,toastTimer=null;
 function toast(msg,ms){
   if(!toastEl){toastEl=document.createElement('div');toastEl.className='m-toast';document.body.appendChild(toastEl);}
@@ -2907,17 +3072,18 @@ async function checkUpdate(auto){
 /* ---------- 主题 ---------- */
 const THEME_BG={fresh:'#f5f7fb',warm:'#f8f3ec',forest:'#edf4f1',dark:'#0f141c'};
 function applyMTheme(t){
+  t=t||'fresh';
   document.body.setAttribute('data-mtheme',t);
   try{localStorage.setItem('wb_mtheme',t);}catch(e){}
   const meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.setAttribute('content',THEME_BG[t]||THEME_BG.fresh);
+  if(meta)meta.setAttribute('content',t==='dark'?'#000000':'#f2f2f7');
   const cs=document.querySelector('meta[name="color-scheme"]');
   if(cs)cs.setAttribute('content',t==='dark'?'dark light':'light');
   syncThemeBtns();
   const vl=el('ver-line');
-  if(vl)vl.textContent='🏷️ 当前版本：'+BUILD_ID+'（手机优化版）。手机上若看不到这个版本号，说明手机里那份 HTML 还是旧文件。';
+  if(vl)vl.textContent='🏷️ 当前版本：'+BUILD_ID+'（iOS 简洁版）。手机上若看不到这个版本号，说明手机里那份 HTML 还是旧文件。';
   const sv=el('side-ver');
-  if(sv)sv.textContent='🏷️ '+BUILD_ID+' · 手机优化版';
+  if(sv)sv.textContent='🏷️ '+BUILD_ID+' · iOS 简洁版';
 }
 function syncThemeBtns(){
   const cur=document.body.getAttribute('data-mtheme')||'fresh';
@@ -3013,7 +3179,6 @@ function mHeroHTML(){
 function mDash(){
   _renderDash();
   const today=todayStr();
-  renderDashHabits(today);   // 习惯卡两端共用：只列今天还没打卡的
   setDashOrder();            // 卡片顺序按当前端设置
   if(!isM())return;
   const hero=el('m-hero');if(hero)hero.innerHTML=mHeroHTML();
@@ -3028,31 +3193,11 @@ function mDash(){
     :emptyHTML('暂无 🤙','想到什么先丢进来，有空再做');
 }
 
-/* 仪表盘「今日习惯」卡：只列今天还没打卡的习惯；全部打完显示一句祝贺 */
-function renderDashHabits(today){
-  const card=el('m-habits-card');if(!card)return;
-  const rank={daily:0,weekly:1,optional:2};
-  const list=STATE.habits.slice().sort(function(a,b){
-    var x=rank[habitTier(a)],y=rank[habitTier(b)];
-    if(x!==y)return x-y;
-    return String(a.name||'').localeCompare(String(b.name||''));
-  });
-  const doneN=list.filter(h=>h.logs[today]).length;
-  const h3=card.querySelector('h3');
-  if(h3)h3.textContent='✅ 今日习惯'+(list.length?' '+doneN+'/'+list.length:'');
-  const box=el('m-habits-body');if(!box)return;
-  if(!list.length){box.innerHTML=emptyHTML('还没有习惯','去「✅ 习惯打卡」页添加一个');return;}
-  const left=list.filter(h=>!h.logs[today]);
-  if(!left.length){box.innerHTML=emptyHTML('今天全部完成 🎉','明天继续保持');return;}
-  // 仪表盘这张卡只干一件事：点一下打卡。所以名字不挂改名入口（改名去「✅ 习惯打卡」页）
-  box.innerHTML='<div class="m-card-list">'+left.map(h=>mHabitRow(h,today,true)).join('')+'</div>';
-}
-
 /* 卡片顺序：手机端习惯卡排最前（一打开就看得到），电脑端今日待办排第一 */
 function setDashOrder(){
   const order=isM()
-    ?{'m-habits-card':1,'dash-todos':2,'dash-flex':3,'dash-goals':4}
-    :{'dash-todos':1,'m-habits-card':2,'dash-flex':3,'dash-goals':4};
+    ?{'dash-habits-card':1,'dash-todos':2,'dash-flex':3,'dash-goals':4}
+    :{'dash-todos':1,'dash-habits-card':2,'dash-flex':3,'dash-goals':4};
   Object.keys(order).forEach(function(id){
     const n=el(id);if(!n)return;
     const card=n.closest('.card')||n;
@@ -3373,13 +3518,6 @@ function initMobileUI(){
     hero.className='m-hero';hero.id='m-hero';
     dash.insertBefore(hero,dash.firstChild);
   }
-  const g3=dash?dash.querySelectorAll('.grid-3')[1]:null;
-  if(g3&&!el('m-habits-card')){
-    const c=document.createElement('div');
-    c.className='card';c.id='m-habits-card';
-    c.innerHTML='<h3>✅ 今日习惯</h3><div id="m-habits-body"></div>';
-    g3.appendChild(c);
-  }
   // 卡片顺序交给 setDashOrder()（每次渲染按当前端设置，手机/电脑不同）
   goalsForm=collapseForm('goals','＋ 新建目标 / AI 拆解',false);
   collapseForm('calendar','＋ 添加待办',true);
@@ -3402,7 +3540,7 @@ function initMobileUI(){
       const h=document.createElement('div');
       h.className='m-pwa';
       h.innerHTML='📲 <b>装到手机桌面</b>：iPhone 用 Safari 打开 → 分享 → 「添加到主屏幕」；安卓 Chrome → 右上角 ⋮ → 「添加到主屏幕」。之后全屏使用，像 App 一样。'+
-        '<br><br>🏷️ 版本：'+BUILD_ID+'（手机优化版）—— 手机上打开「更多」显示的版本号跟电脑不一样，就是还在用旧文件。';
+        '<br><br>🏷️ 版本：'+BUILD_ID+'（iOS 简洁版）—— 手机上打开「更多」显示的版本号跟电脑不一样，就是还在用旧文件。';
       more.appendChild(h);
     }
     new MutationObserver(function(){if(more.classList.contains('show'))syncThemeBtns();})
