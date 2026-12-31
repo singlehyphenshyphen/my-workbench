@@ -147,7 +147,7 @@
   }
   function discussion(r) {
     if(j.review && !studied().length)return '<h3>阶段复盘</h3><p>保存一条回答或标记一段已读后，可以在这里复盘。</p>';
-    const question=r.question || (j.review?'面对一个虚构的咨询情境，你会用今天读到的哪个观点检验自己的判断？':'你认为这段话最重要的判断，能从原文哪一句得到支持？');
+    const question=r.question || (j.review?'今天读到的哪个观点，能帮你重新审视一个日常决定？':'你认为这段话最重要的判断，能从原文哪一句得到支持？');
     const history=r.turns.map((t,n)=>`<article class="rd-turn"><small>第 ${n+1} 轮 · ${esc(t.date)}</small><b>${esc(t.question)}</b>
       <span>我的原话</span><p class="rd-text">${esc(t.answer)}</p>
       ${t.body?`<span>AI 反馈</span><p class="rd-text">${esc(t.body)}</p>`:''}</article>`).join('');
@@ -157,7 +157,7 @@
     const proxy=byId('ai-proxy').value.trim();
     const privacy=`<details class="rd-privacy"><summary>发送范围 · ${j.personal?'已含个性化背景':'仅阅读内容'}</summary>
       <p>点 AI 按钮时，会向 DeepSeek 发送${j.review?'本阶段已读短摘、相关讨论节选':'当前段落、相关问答'}及阅读目标。${proxy?'请求经过你设置的代理。':''}请勿输入真实客户或案件信息。</p>
-      <label><input type="checkbox" id="rd-personal" ${j.personal?'checked':''}>使用以下背景</label><p class="rd-text">${esc(context)}</p></details>`;
+      <label><input type="checkbox" id="rd-personal" ${j.personal?'checked':''}>使用以下背景</label><p class="rd-text">${esc(context)||'本段没有匹配的目标、习惯或笔记。'}</p></details>`;
     const hint=ready?'':`<p class="rd-hint">可直接记下回答。AI 陪读需到「长期目标 → AI 拆解设置」填写 DeepSeek Key。</p>`;
     return `<div class="rd-coach-top"><h3>${j.review?'阶段复盘':'对话精读'}</h3><small>${r.turns.length} 轮</small></div>
       ${r.body?`<article class="rd-guide"><b>${j.review?'AI 复盘':'AI 导读'}</b><p class="rd-text">${esc(r.body)}</p></article>`:''}
