@@ -780,6 +780,7 @@ select.case-stage{background:var(--n-50);border:none;color:var(--muted);padding:
   .btn,input,textarea,select{font-size:16px}
 }
 </style>
+<link rel="stylesheet" href="./reader/desk.css?v=26">
 </head>
 <body data-page-node-id="UjAMhdxRHXQhkKm5DgqWbY">
 <div class="app" data-page-node-id="PBxVUBFTszLqMuN8P3jPp2">
@@ -903,7 +904,8 @@ select.case-stage{background:var(--n-50);border:none;color:var(--muted);padding:
 
     <div id="review" class="view" data-page-node-id="dpe4Q68TTPGif8e0p7Bwad">
       <div class="card" style="border-left:3px solid var(--success)">
-        <h3>📚 读书笔记</h3>
+        <div class="rd-entry"><h3>📚 读书笔记</h3><button type="button" id="rd-open" class="btn">精读这本书</button></div>
+        <p id="rd-resume" hidden></p>
         <p class="meta" style="margin-bottom:8px">一本书一张卡：记下读到的观点，再写一句你自己的思考 / 新角度。每记一条都算一次输出，累计在下面。</p>
         <div class="frm-grid">
           <input id="book-title" placeholder="书名"
@@ -1698,8 +1700,10 @@ function showDay(k){
 /* ---------- 输出统计（只数读书笔记攒下来的输出） ---------- */
 function renderIO(){
   var box=document.getElementById('io-stats'); if(!box)return;
-  var n=(STATE.outputs||[]).length;
-  box.textContent=n?('📤 已累计输出 '+n+' 条'):'📤 还没有输出，记一条读书笔记就有第一条了';
+  var notes=(STATE.outputs||[]).length;
+  var local=Number(document.getElementById('rd-resume').dataset.count)||0;
+  var n=notes+local;
+  box.textContent=n?('📤 已累计输出 '+n+' 条'+(local?'（普通笔记 '+notes+' · 当前精读 '+local+'）':'')):'📤 还没有输出，记一条读书笔记就有第一条了';
 }
 
 /* ---------- 备份 ---------- */
@@ -2968,7 +2972,7 @@ const APP_ICON='data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAQAAAAEACAYAAABccq
 
 /* ---------- 轻提示 / 震动 ---------- */
 /* 版本标识：每次改动本文件时改这里——在线版会自动提示手机更新 */
-const BUILD_ID='v25-2026-11-24-ui';
+const BUILD_ID='v26-local-reading';
 let toastEl=null,toastTimer=null;
 function toast(msg,ms){
   if(!toastEl){toastEl=document.createElement('div');toastEl.className='m-toast';document.body.appendChild(toastEl);}
@@ -3560,5 +3564,10 @@ const bp=function(){renderAll();};
 if(MQ.addEventListener)MQ.addEventListener('change',bp);else if(MQ.addListener)MQ.addListener(bp);
 })();
 </script>
+<script src="./reader/vendor/jszip.min.js"></script>
+<script src="./reader/import.js?v=26"></script>
+<script src="./reader/local.js?v=26"></script>
+<script src="./reader/tutor.js?v=26"></script>
+<script src="./reader/desk.js?v=26"></script>
 </body>
 </html>
